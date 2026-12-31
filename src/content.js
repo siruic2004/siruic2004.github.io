@@ -68,7 +68,9 @@ const SITE = {
     { zone:"chicago", icon:"tv", color:"teal", label:tr("MOVIES & SHOWS","影视"), title:tr("My watchlist","今晚看什么"), body:tr("My one rule: it shouldn't make me think too hard.","原则只有一条：不许费脑子。"), points:[
         [tr("Good Luck Charlie","《查莉成长日记》"),tr("The first American show I got into.","美剧的大门，是它替我推开的。")],
         [tr("Young Sheldon + Modern Family","《小谢尔顿》和《摩登家庭》"),tr("What I moved on to next.","后来常去串门的两家人。")],
-        [tr("Rick and Morty","《瑞克和莫蒂》"),tr("Because I love a creative cartoon.","脑洞越大，我越喜欢。")]], hobby:tr("easygoing TV","轻松的电视剧") },
+        [tr("Rick and Morty","《瑞克和莫蒂》"),tr("Because I love a creative cartoon.","脑洞越大，我越喜欢。")],
+        [tr("Crayon Shin-chan","《蜡笔小新》"),tr("I'll always love cheerful little Shin-chan! My favorite cartoon to watch while I eat.","永远喜欢乐观的新酱！最喜欢在吃饭的时候看的动画片。")],
+        [tr("Fun fact","Fun fact"),tr("My USC application asked for my favorite movie. I wrote Crayon Shin-chan: The Adult Empire Strikes Back.","申请 USC 时要写最爱的电影，我写的就是《蜡笔小新：大人帝国的反击》。")]], hobby:tr("easygoing TV","轻松的电视剧") },
     // 每首歌是 src/songs/ 里的一个 .md 文件，中文版在 src/songs/zh/ 里，文件名相同
     { zone:"chicago", icon:"note", color:"pink", label:tr("MUSIC","音乐"), title:tr("Songs I love","我喜欢的歌"), body:tr("Pick a record to play the song and read why I love it.","点开一张唱片，可以听歌，也可以看我为什么喜欢它。"), songs:true, hobby:tr("music","音乐") },
     { zone:"chicago", icon:"plane", color:"coral", label:tr("TRAVEL","旅行"), title:tr("Where I've been","我去过的地方"),
