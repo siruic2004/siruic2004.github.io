@@ -134,7 +134,7 @@ html[lang^=zh] .box h2{font-size:26px;line-height:1.35}html[lang^=zh] .read h3{f
 </style></head><body>
 <canvas id="game" aria-hidden="true"></canvas>
 <div id="hud"><div class="stat chip" role="status"><span class="pips"></span><span id="stars">0/12 found</span></div>
-<div class="tools"><button id="resume" class="btn">RESUME</button><button id="contact" class="btn alt">CONTACT ME</button><button id="sound" class="btn alt" aria-pressed="false">SOUND OFF</button></div><button id="lang" class="btn alt">中文</button></div>
+<div class="tools"><button id="resume" class="btn">RESUME</button><button id="contact" class="btn alt">CONTACT ME</button><button id="sound" class="btn alt" aria-pressed="true">SOUND ON</button></div><button id="lang" class="btn alt">中文</button></div>
 <div id="zone"></div>
 <main id="world"><div id="hero"><p class="hi"></p><h1></h1><button id="short" class="btn">QUICK HELLO</button><p class="hint">Four islands for four seasons, and four cities that mean a lot to me. Come explore!</p></div></main>
 <div id="bubble" class="chip" aria-hidden="true" hidden></div>
@@ -432,8 +432,10 @@ function ground(){const n=L(),d=H-GY;land=shape(n,d,(i,j)=>{const e=Math.min(i,n
 const EARTH={hangzhou:['#c9824e','#dfa06a','#d3925d'],vancouver:['#96492d','#b9653d','#a95735'],la:['#f3cd8b','#fbe0ab','#e6b873']};
 const SOILPX=Object.fromEntries(ZN.map(z=>[z,Array.from({length:576},(_,n)=>{const i=n%24,j=n/24|0;if(z=='chicago'){const x=(i+(j>>3)%2*6)%12;return j%8==7||x==11?'#3c4470':j%8==0||x==0?'#7d88b4':(j>>3)*7+(i+(j>>3)%2*6)/12%2>7&&(j>>3)==1?'#66709c':'#5c6692'}const E=EARTH[z],b=z=='la'?circ(i,j,7,8,1.6)||circ(i,j,18,18,1.6)||circ(i,j,17,5,1.1):circ(i,j,6,6,4.5)||circ(i,j,18,17,4.5)||circ(i,j,18,5,2.3)||circ(i,j,6,18,2.3);return b?((j+i)%24<12?E[1]:E[2]):E[0]})]));
 /* ---------- sound (off until asked) ---------- */
-let ac=null,snd=false;
-function beep(notes,type='square',v=.04){if(!snd)return;let at=ac.currentTime;for(const[f,d]of notes){const o=ac.createOscillator(),k=ac.createGain();o.type=type;o.frequency.value=f;k.gain.setValueAtTime(v,at);k.gain.exponentialRampToValueAtTime(.0001,at+d*1.6);o.connect(k).connect(ac.destination);o.start(at);o.stop(at+d*1.7);at+=d}}
+let ac=null,snd=true;try{snd=localStorage.getItem('raquel-sound')!='off'}catch{}
+// 浏览器规定：访客第一次点击或按键之后才能出声，所以在那一刻打开声音
+const wake=()=>{if(!snd)return;ac??=new AudioContext();if(ac.state!='running')ac.resume().catch(()=>{})};for(const t of['pointerdown','pointerup','click','keydown'])addEventListener(t,wake,true);
+function beep(notes,type='square',v=.04){if(!snd||!ac)return;let at=ac.currentTime;for(const[f,d]of notes){const o=ac.createOscillator(),k=ac.createGain();o.type=type;o.frequency.value=f;k.gain.setValueAtTime(v,at);k.gain.exponentialRampToValueAtTime(.0001,at+d*1.6);o.connect(k).connect(ac.destination);o.start(at);o.stop(at+d*1.7);at+=d}}
 const sfx={coin:()=>beep([[740,.05],[932,.05],[1480,.14]]),jump:()=>beep([[300,.04],[380,.04],[470,.05]],'triangle',.09),sail:()=>beep([[392,.08],[494,.08],[587,.12]],'triangle',.09),bell:()=>beep([[660,.3],[523,.4]],'sine',.12),win:()=>beep([[523,.12],[587,.12],[784,.12],[698,.12],[880,.12],[1047,.4]])};
 /* ---------- effects ---------- */
 function stats(){const n=items.filter(i=>i.hit).length;$('#stars').textContent=n+'/'+items.length+say(' found',' 已找到');document.querySelectorAll('.pips b').forEach((b,i)=>b.classList.toggle('on',i<n));
@@ -548,13 +550,13 @@ for(const z of ZN){const e=el('button','isle'),l=el('span','chip'),q=el('small',
 for(const it of items){const e=el('button','item');e.append(el('span','chip',it.label));e.setAttribute('aria-label',tt(it.label));e.onclick=v=>{if(p.x!=it.x||p.y==0)go(it.i);if(v.detail)e.blur()};
   e.addEventListener('focus',()=>{if(e.matches(':focus-visible')&&pending==null&&Math.abs(p.x-it.x)>3)walk(it.x-20)});it.el=e;$('#world').append(e);$('.pips').append(el('b'))}
 $('#resume').onclick=resume;$('#contact').onclick=()=>{const c=SITE.contact;card(c.title,el('p','',c.body),linkList(c.links),acts(btn(say('CLOSE','关闭'),'alt',()=>dlg.close())))};$('#back').onclick=leave;
-const sound=()=>$('#sound').textContent=snd?say('SOUND ON','声音开'):say('SOUND OFF','声音关');
+const sound=()=>{$('#sound').textContent=snd?say('SOUND ON','声音开'):say('SOUND OFF','声音关');$('#sound').setAttribute('aria-pressed',snd)};
 function texts(){document.documentElement.lang=say('en','zh-CN');$('#hero .hi').textContent=tt(SITE.greeting);$('#hero .hint').textContent=say('Four islands for four seasons, and four cities that mean a lot to me. Come explore!','四座岛，代表四个季节以及四座对我重要的城市。一起来探索吧');
   for(const[k,a,z]of[['#short','QUICK HELLO','初次见面'],['#resume','RESUME','简历'],['#contact','CONTACT ME','联系我'],['#back','MAP','地图'],['#lang','中文','EN']])$(k).textContent=say(a,z);$('#lang').setAttribute('aria-label',say('切换为中文','Switch to English'));$('#lang').lang=say('zh-CN','en');sound();
   for(const z of ZN){isle[z].querySelector('b').textContent=tt(SITE.zones[z].label);isle[z].querySelector('small').firstChild.data=tt(SITE.zones[z].small)+' '}
   for(const it of items){it.el.firstChild.textContent=tt(it.label);it.el.setAttribute('aria-label',tt(it.label)+(it.hit?say(', found','，已找到'):''))}stats();if(mode=='level')zoneTitle();size()}
 $('#lang').onclick=e=>{lang=say('zh','en');try{localStorage.setItem('raquel-lang',lang)}catch{}texts();e.currentTarget.blur()};
-$('#sound').onclick=e=>{const b=e.currentTarget;snd=!snd;if(snd){ac??=new AudioContext();ac.resume();sfx.coin()}sound();b.setAttribute('aria-pressed',snd);b.blur()};
+$('#sound').onclick=e=>{const b=e.currentTarget;snd=!snd;try{localStorage.setItem('raquel-sound',snd?'on':'off')}catch{}if(snd){wake();sfx.coin()}sound();b.blur()};
 /* ---------- input ---------- */
 let drag=null,kb=false;
 function tap(x,y){
