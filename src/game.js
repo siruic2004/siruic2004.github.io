@@ -327,7 +327,7 @@ for(const it of items){const e=el('button','item');e.append(el('span','chip',it.
   e.addEventListener('focus',()=>{if(e.matches(':focus-visible')&&pending==null&&Math.abs(p.x-it.x)>3)walk(it.x-20)});it.el=e;$('#world').append(e);$('.pips').append(el('b'))}
 $('#resume').onclick=resume;$('#contact').onclick=()=>{const c=SITE.contact;card(c.title,el('p','',c.body),linkList(c.links),acts(btn(say('CLOSE','关闭'),'alt',()=>dlg.close())))};$('#back').onclick=leave;
 const sound=()=>$('#sound').textContent=snd?say('SOUND ON','声音开'):say('SOUND OFF','声音关');
-function texts(){document.documentElement.lang=say('en','zh-CN');$('#hero .hi').textContent=tt(SITE.greeting);$('#hero .hint').textContent=say('Or pick any island, in any order.','四座岛，代表四个季节以及四座对我重要的城市。一起来探索吧');
+function texts(){document.documentElement.lang=say('en','zh-CN');$('#hero .hi').textContent=tt(SITE.greeting);$('#hero .hint').textContent=say('Four islands for four seasons, and four cities that mean a lot to me. Come explore!','四座岛，代表四个季节以及四座对我重要的城市。一起来探索吧');
   for(const[k,a,z]of[['#short','QUICK HELLO','初次见面'],['#resume','RESUME','简历'],['#contact','CONTACT ME','联系我'],['#back','MAP','地图'],['#lang','中文','EN']])$(k).textContent=say(a,z);$('#lang').setAttribute('aria-label',say('切换为中文','Switch to English'));$('#lang').lang=say('zh-CN','en');sound();
   for(const z of ZN){isle[z].querySelector('b').textContent=tt(SITE.zones[z].label);isle[z].querySelector('small').firstChild.data=tt(SITE.zones[z].small)+' '}
   for(const it of items){it.el.firstChild.textContent=tt(it.label);it.el.setAttribute('aria-label',tt(it.label)+(it.hit?say(', found','，已找到'):''))}stats();if(mode=='level')zoneTitle();size()}
