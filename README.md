@@ -1,12 +1,29 @@
-# Raquel Chen's homepage
+# Hi, I'm Raquel 👋
 
-A small, playable pixel world: four islands for four cities and four seasons. English and Chinese.
+This is my homepage. It's a tiny pixel world you can play: four islands for the four cities I've lived in, one for each season.
 
-**Visit: https://siruic2004.github.io**
+### [▶ Play it: siruic2004.github.io](https://siruic2004.github.io)
 
-Plain HTML, CSS and Canvas. No frameworks, no trackers. All pixel art is original.
+[![Four pixel islands on a blue sea, with a little boat flying a USC flag](share.png)](https://siruic2004.github.io)
 
-## 怎么更新
+- Sail to any island, in any order. There are 14 things to find.
+- Look for the messages in bottles, and the squishy hiding in the snow.
+- One tap switches between English and 中文.
+- Leave me a note in the guestbook!
+
+## Things I've made
+
+| Project | What it does |
+|---|---|
+| [Card Studio](https://card-studio.card-studio-ai-worker.workers.dev) ([code](https://github.com/siruic2004/greeting-card-studio)) | Tell it who the card is for, and it designs a few for you |
+| More coming soon | |
+
+## How it's made
+
+Plain HTML, CSS and Canvas, with no frameworks and no trackers. All the pixel art is original. Built with Claude Code.
+
+<details>
+<summary>Notes to myself: how to update it (中文)</summary>
 
 | 想改什么 | 改哪里 |
 |---|---|
@@ -17,6 +34,8 @@ Plain HTML, CSS and Canvas. No frameworks, no trackers. All pixel art is origina
 | 歌单 | `src/songs/`，中文在 `src/songs/zh/`，改完运行 `python3 build.py` |
 
 `index.html` 是自动生成的，不要直接改它。
+
+</details>
 
 ## Fonts
 
