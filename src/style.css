@@ -33,7 +33,7 @@ nav button:hover{background:#ffe9a6}nav button[aria-current=true]{background:var
 #hero .legal{--e:2px;display:inline-block;padding:3px 14px;margin:12px 0 10px;font-weight:800}
 #hero .role{font-size:21px;font-weight:800;margin-bottom:18px}
 #hero .btn{pointer-events:auto;background:var(--coral);color:#fff;font-size:14px;padding:17px 20px}#hero .btn:hover{background:#ff705a}
-#hero .hint{margin-top:14px;font-weight:800}
+#hero .hint{margin-top:14px;text-wrap:balance;font-weight:800}
 .night #hero>p:not(.chip){color:var(--cream)}.party #hero{opacity:0}
 .isle{position:absolute;left:0;top:0;border:0;background:none;padding:0;cursor:pointer;pointer-events:auto;display:flex;justify-content:center;align-items:flex-end}
 .isle span{font:400 13px/1 var(--px);padding:11px 11px 10px;white-space:nowrap}.isle em{font-style:normal;color:#9a5a10}
@@ -94,7 +94,7 @@ dialog[open]{animation:pop .22s steps(4)}@keyframes pop{from{transform:translate
 #hero{z-index:3}.isle{z-index:1}.isle.up{z-index:2}
 
 #game{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.points{margin-top:14px}.points li{padding:9px 0}.points b{display:block;font-weight:800;color:#0b6e63}
+.points{margin-top:14px}.points span{white-space:pre-line}.points li{padding:9px 0}.points b{display:block;font-weight:800;color:#0b6e63}
 .take{background:#ffe08a;padding:14px 18px;margin-top:18px}.take b{font-weight:800}
 .cover{display:block;width:100%;border:3px solid var(--ink);padding:0;margin-bottom:18px;background:#8fd6ec;cursor:pointer}.cover canvas{display:block;width:100%;image-rendering:pixelated}img.cover{cursor:auto}
 .shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 6px;margin-top:20px;padding:0 12px;background:repeating-linear-gradient(#7a4632 0 252px,#c98a52 252px 262px,#4a2a26 262px 266px);row-gap:16px}

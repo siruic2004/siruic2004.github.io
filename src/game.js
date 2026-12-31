@@ -251,7 +251,7 @@ function rows(l){const u=el('ul','rows');for(const[a,b]of l){const i=el('li');i.
 function fill(title,...kids){dlg.classList.remove('wide');box.className='box chip';box.replaceChildren(el('h2','',title),...kids);box.scrollTop=0}
 function card(title,...kids){if(dlg.open)return;fill(title,...kids);dlg.showModal()}
 const acts=(...k)=>{const a=el('div','acts');a.append(...k);return a};
-function show(it){const k=[];if(it.lead)k.push(photos(it));if(it.cover!=null)k.push(cover(it));if(it.intro)k.push(el('p','',it.intro));if(it.list)k.push(rows(it.list));if(it.body)k.push(...para(it.body));if(it.links)k.push(linkList(it.links));if(it.points){const u=el('ul','points');for(const[a,c]of it.points){const l=el('li');l.append(el('b','',a),el('span','',c));u.append(l)}k.push(u)}if(it.takeaway){const d=el('div','take');d.append(el('b','',say('What I took away','我带走的一句话')),el('p','',it.takeaway));k.push(d)}if(it.shelf)k.push(shelf(it));if(it.songs)k.push(records(it));
+function show(it){const k=[];if(it.lead)k.push(photos(it));if(it.cover!=null)k.push(cover(it));if(it.intro)k.push(el('p','',it.intro));if(it.list)k.push(rows(it.list));if(tt(it.body))k.push(...para(it.body));if(it.links)k.push(linkList(it.links));if(it.points){const u=el('ul','points');for(const[a,c]of it.points){const l=el('li');l.append(el('b','',a),el('span','',c));u.append(l)}k.push(u)}if(it.takeaway){const d=el('div','take');d.append(el('b','',say('What I took away','我带走的一句话')),el('p','',it.takeaway));k.push(d)}if(it.shelf)k.push(shelf(it));if(it.songs)k.push(records(it));
   if(it.tags){const u=el('ul','tags');it.tags.forEach(x=>u.append(el('li','',x)));k.push(u)}
   if(it.photos&&!it.lead)k.push(photos(it));
   if(it.guestbook)k.push(guestbook());
@@ -275,6 +275,7 @@ function shelf(it){const w=el('div','shelf');BOOKS.forEach((b,n)=>{const e=el('b
 function prose(art,notes){for(const q of notes.split(/\n\s*\n/)){const v=q.trim().replace(/\n/g,' ');if(!v)continue;if(v.startsWith('## '))art.append(el('h3','',v.slice(3)));else if(v.startsWith('> '))art.append(el('blockquote','',v.slice(2)));else if(v.startsWith('!!')){const d=el('details');d.append(el('summary','',say('Spoiler! Tap to reveal','前方剧透，点开慎看')),el('p','',v.slice(2).trim()));art.append(d)}else art.append(el('p','',v))}}
 function openBook(b,it){const art=el('article','read');art.append(el('p','by',say('by ','')+bk_(b,'author')));if(b.line)art.append(el('p','line',bk_(b,'line')));
   prose(art,bk_(b,'notes'));
+  const u=bk_(b,'link');if(/^https:\/\//.test(u||'')){const p=el('p');p.append(link(say('Find this book','去看这本书'),u,'btn'));art.append(p)}
   fill(bk_(b,'title'),art,acts(btn(say('BACK TO SHELF','回到书架'),'',()=>{dlg.close();show(it)}),btn(say('CLOSE','关闭'),'alt',()=>dlg.close())));dlg.classList.add('wide');if(!dlg.open)dlg.showModal();try{history.replaceState(null,'','#book/'+slug(b))}catch{}}
 /* records: each sleeve opens a page with a player and a note */
 const SLEEVE={coral:['#f4553d','#ffc2a8'],teal:['#12a594','#a8f0e2'],gold:['#ffb01f','#fff0b8'],pink:['#ff7a93','#ffd6de'],navy:['#3f57b8','#c4cff8']};
@@ -326,7 +327,7 @@ for(const it of items){const e=el('button','item');e.append(el('span','chip',it.
   e.addEventListener('focus',()=>{if(e.matches(':focus-visible')&&pending==null&&Math.abs(p.x-it.x)>3)walk(it.x-20)});it.el=e;$('#world').append(e);$('.pips').append(el('b'))}
 $('#resume').onclick=resume;$('#contact').onclick=()=>{const c=SITE.contact;card(c.title,el('p','',c.body),linkList(c.links),acts(btn(say('CLOSE','关闭'),'alt',()=>dlg.close())))};$('#back').onclick=leave;
 const sound=()=>$('#sound').textContent=snd?say('SOUND ON','声音开'):say('SOUND OFF','声音关');
-function texts(){document.documentElement.lang=say('en','zh-CN');$('#hero .hi').textContent=tt(SITE.greeting);$('#hero .hint').textContent=say('Or pick any island, in any order.','四座岛，四个季节，随你先去哪一座。');
+function texts(){document.documentElement.lang=say('en','zh-CN');$('#hero .hi').textContent=tt(SITE.greeting);$('#hero .hint').textContent=say('Or pick any island, in any order.','四座岛，代表四个季节以及四座对我重要的城市。一起来探索吧');
   for(const[k,a,z]of[['#short','QUICK HELLO','初次见面'],['#resume','RESUME','简历'],['#contact','CONTACT ME','联系我'],['#back','MAP','地图'],['#lang','中文','EN']])$(k).textContent=say(a,z);$('#lang').setAttribute('aria-label',say('切换为中文','Switch to English'));$('#lang').lang=say('zh-CN','en');sound();
   for(const z of ZN){isle[z].querySelector('b').textContent=tt(SITE.zones[z].label);isle[z].querySelector('small').firstChild.data=tt(SITE.zones[z].small)+' '}
   for(const it of items){it.el.firstChild.textContent=tt(it.label);it.el.setAttribute('aria-label',tt(it.label)+(it.hit?say(', found','，已找到'):''))}stats();if(mode=='level')zoneTitle();size()}

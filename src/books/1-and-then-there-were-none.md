@@ -2,6 +2,7 @@ title: And Then There Were None
 author: Agatha Christie
 color: coral
 line: Ten strangers, one island, and nowhere to hide.
+link: https://www.goodreads.com/book/show/16299.And_Then_There_Were_None
 ---
 In high school I wrote my IB Extended Essay on this book and Murder on the Orient Express. This is the short version, minus the footnotes.
 

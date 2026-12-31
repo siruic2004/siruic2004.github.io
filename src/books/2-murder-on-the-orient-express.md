@@ -2,6 +2,7 @@ title: Murder on the Orient Express
 author: Agatha Christie
 color: teal
 line: A train stuck in the snow, and everyone has an alibi.
+link: https://www.goodreads.com/book/show/853510.Murder_on_the_Orient_Express
 ---
 This is the other half of my high school essay. I put the two books side by side because they ask the same question and end in very different places.
 
