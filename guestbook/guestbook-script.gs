@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc  This script may only touch the one spreadsheet it lives in. */
 /* Raquel's public guestbook. Paste into Google Sheets > Extensions > Apps Script.
    Every note is a row in the sheet, hidden from the website until you tick its "Show" box.
    Untick the box, or delete the row, to take a note down again. */
