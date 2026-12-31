@@ -6,10 +6,10 @@ const tr=(en,zh)=>({en,zh});
 const SITE = {
   greeting: tr("Hi, I'm","你好，我是"),
   name: ["RAQUEL","CHEN"],
-  email: "siruic@uchicago.edu",
+  email: "Rq.csr0313@gmail.com",
   guestbookUrl: "https://script.google.com/macros/s/AKfycbxjlKLV6Gz-B84KoR9TV11F6CgE3MgKo54kzwn0BzkilvzEb-9Zrx7Ur6KSBdEAoqAIgg/exec",  // 留言板后台（Google 表格）；留空时留言只存在访客自己的设备上
   resumeUrl: "resume.pdf",  // 仓库根目录的 resume.pdf（已去掉电话号码），直接覆盖同名文件就能更新
-  contact: { title:tr("Say hi!","来打个招呼！"), body:tr("If we like the same things, you have to tell me! (I can't wait to talk about them.)","要是发现咱俩喜欢的东西一样，一定要跟我说啊！（迫不及待找人讨论）"), links:[["siruic@uchicago.edu","mailto:siruic@uchicago.edu"]] },
+  contact: { title:tr("Say hi!","来打个招呼！"), body:tr("If we like the same things, you have to tell me! (I can't wait to talk about them.)","要是发现咱俩喜欢的东西一样，一定要跟我说啊！（迫不及待找人讨论）"), links:[["Rq.csr0313@gmail.com","mailto:Rq.csr0313@gmail.com"]] },
   hello: [
     [tr("I've lived in","呆过的城市"),tr("Hangzhou → Vancouver → LA → Chicago","杭州 → 温哥华 → 洛杉矶 → 芝加哥")],
     [tr("Right now","此刻"),tr("Grad student, still loading","研究生ING")],
