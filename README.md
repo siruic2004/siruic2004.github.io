@@ -20,7 +20,7 @@ This is my homepage. It's a tiny pixel world you can play: four islands for the 
 
 ## How it's made
 
-Plain HTML, CSS and Canvas, with no frameworks and no trackers. All the pixel art is original. Built with Claude Code.
+Plain HTML, CSS and Canvas, with no frameworks. All the pixel art is original. Built with Claude Code.
 
 <details>
 <summary>Notes to myself: how to update it (中文)</summary>
