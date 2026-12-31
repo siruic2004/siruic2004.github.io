@@ -2,9 +2,9 @@
 
 This is my homepage. It's a tiny pixel world you can play: four islands for the four cities I've lived in, one for each season.
 
-### [▶ Play it: siruic2004.github.io](https://siruic2004.github.io)
+### [▶ Play it: raquelchen.com](https://raquelchen.com)
 
-[![Four pixel islands on a blue sea, with a little boat flying a USC flag](share.png)](https://siruic2004.github.io)
+[![Four pixel islands on a blue sea, with a little boat flying a USC flag](share.png)](https://raquelchen.com)
 
 - Sail to any island, in any order. There are 14 things to find.
 - Look for the messages in bottles, and the squishy hiding in the snow.
